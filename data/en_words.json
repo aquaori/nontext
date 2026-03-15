@@ -1,0 +1,74 @@
+{
+  "noun": [
+    "time", "person", "year", "way", "day", "thing", "man", "world", "life", "hand",
+    "part", "child", "eye", "woman", "place", "work", "week", "case", "point", "government",
+    "company", "number", "group", "problem", "fact", "idea", "home", "water", "room", "area",
+    "money", "story", "fact", "month", "lot", "right", "study", "book", "word", "business",
+    "issue", "side", "kind", "head", "house", "service", "friend", "father", "power", "hour",
+    "game", "line", "end", "member", "law", "car", "city", "community", "name", "president",
+    "team", "minute", "idea", "kid", "body", "information", "back", "parent", "face", "others",
+    "level", "office", "door", "health", "person", "art", "war", "history", "party", "result",
+    "change", "morning", "reason", "research", "girl", "guy", "moment", "air", "teacher", "force",
+    "education", "foot", "boy", "country", "language", "experience", "job", "music", "food", "event"
+  ],
+  "verb": [
+    "be", "have", "do", "say", "go", "can", "get", "would", "make", "know",
+    "will", "think", "take", "see", "come", "could", "want", "look", "use", "find",
+    "give", "tell", "work", "may", "should", "call", "try", "ask", "need", "feel",
+    "become", "leave", "put", "mean", "keep", "let", "begin", "seem", "help", "talk",
+    "turn", "start", "might", "show", "hear", "play", "run", "move", "like", "live",
+    "believe", "hold", "bring", "happen", "must", "write", "provide", "sit", "stand", "lose",
+    "pay", "meet", "include", "continue", "set", "learn", "change", "lead", "understand", "watch",
+    "follow", "stop", "create", "speak", "read", "allow", "add", "spend", "grow", "open",
+    "walk", "win", "offer", "remember", "love", "consider", "appear", "buy", "wait", "serve",
+    "die", "send", "expect", "build", "stay", "fall", "cut", "reach", "kill", "remain"
+  ],
+  "adjective": [
+    "other", "new", "good", "high", "old", "great", "big", "American", "small", "large",
+    "national", "young", "different", "black", "long", "little", "important", "political", "bad", "white",
+    "real", "best", "right", "social", "only", "public", "sure", "low", "early", "able",
+    "human", "local", "late", "hard", "major", "better", "economic", "strong", "possible", "whole",
+    "free", "military", "true", "federal", "international", "full", "special", "easy", "clear", "recent",
+    "certain", "personal", "open", "red", "difficult", "available", "likely", "short", "single", "medical",
+    "current", "wrong", "private", "past", "foreign", "fine", "common", "poor", "natural", "significant",
+    "similar", "hot", "dead", "central", "happy", "serious", "ready", "simple", "left", "physical",
+    "general", "environmental", "financial", "blue", "democratic", "dark", "various", "entire", "close", "legal",
+    "religious", "cold", "final", "main", "green", "nice", "huge", "popular", "traditional", "cultural"
+  ],
+  "adverb": [
+    "up", "so", "out", "just", "now", "how", "then", "more", "also", "here",
+    "well", "only", "very", "even", "back", "there", "down", "still", "in", "as",
+    "too", "when", "never", "really", "most", "on", "why", "about", "over", "again",
+    "where", "right", "off", "always", "today", "all", "far", "long", "away", "yet",
+    "often", "ever", "however", "almost", "later", "much", "once", "least", "ago", "together",
+    "around", "already", "enough", "both", "maybe", "actually", "probably", "home", "of course", "perhaps",
+    "little", "else", "sometimes", "finally", "less", "better", "early", "especially", "either", "quite",
+    "simply", "nearly", "soon", "certainly", "quickly", "no", "recently", "before", "usually", "thus",
+    "exactly", "hard", "particularly", "pretty", "forward", "ok", "clearly", "indeed", "rather", "that",
+    "tonight", "close", "suddenly", "best", "instead", "ahead", "fast", "alone", "eventually", "directly"
+  ],
+  "preposition": [
+    "of", "in", "to", "for", "with", "on", "at", "from", "by", "about",
+    "as", "into", "like", "through", "after", "over", "between", "out", "against", "during",
+    "without", "before", "under", "around", "among", "across", "behind", "beyond", "plus", "except",
+    "but", "up", "out of", "around", "down", "off", "above", "near", "throughout", "despite"
+  ],
+  "conjunction": [
+    "and", "but", "or", "if", "when", "than", "because", "while", "where", "as",
+    "since", "after", "so", "though", "until", "whether", "before", "although", "nor", "that",
+    "even though", "once", "unless", "now that", "whereas", "whenever", "wherever", "even if", "as if", "till"
+  ],
+  "pronoun": [
+    "I", "you", "he", "she", "it", "we", "they", "this", "that", "these",
+    "those", "my", "your", "his", "her", "its", "our", "their", "mine", "yours",
+    "his", "hers", "ours", "theirs", "myself", "yourself", "himself", "herself", "itself", "ourselves",
+    "themselves", "who", "whom", "whose", "which", "what", "whoever", "whatever", "whichever", "anyone"
+  ],
+  "article": [
+    "a", "an", "the"
+  ],
+  "interjection": [
+    "oh", "wow", "hey", "hi", "hello", "yeah", "yes", "no", "ouch", "oops",
+    "ah", "uh", "er", "um", "well", "hmm", "eh", "alas", "hurray", "aha"
+  ]
+}

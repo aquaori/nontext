@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>NonText - Random Text Generator</title>
+
+        <!-- Tailwind CSS -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: [
+                                "Inter",
+                                "ui-sans-serif",
+                                "system-ui",
+                                "sans-serif",
+                            ],
+                            mono: [
+                                "JetBrains Mono",
+                                "ui-monospace",
+                                "SFMono-Regular",
+                                "monospace",
+                            ],
+                        },
+                        colors: {
+                            primary: {
+                                50: "#f0f9ff",
+                                100: "#e0f2fe",
+                                200: "#bae6fd",
+                                300: "#7dd3fc",
+                                400: "#38bdf8",
+                                500: "#0ea5e9",
+                                600: "#0284c7",
+                                700: "#0369a1",
+                                800: "#075985",
+                                900: "#0c4a6e",
+                                950: "#082f49",
+                            },
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <!-- Custom Styles & Fonts -->
+        <link rel="stylesheet" href="css/styles.css" />
+
+        <!-- i18next -->
+        <script src="https://cdn.jsdelivr.net/npm/i18next@23.7.11/dist/umd/i18next.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.4.2/i18nextHttpBackend.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/i18next-browser-languagedetector@7.2.0/dist/umd/i18nextBrowserLanguageDetector.min.js"></script>
+    </head>
+    <body
+        class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-200"
+    >
+        <!-- Background decorations -->
+        <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+            <div
+                class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-primary-200/20 dark:bg-primary-900/10 blur-3xl"
+            ></div>
+            <div
+                class="absolute top-[20%] right-[10%] w-[30%] h-[30%] rounded-full bg-violet-200/20 dark:bg-violet-900/10 blur-3xl"
+            ></div>
+        </div>
+
+        <header
+            class="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-gray-900/70 border-b border-gray-200/50 dark:border-gray-800/50 supports-[backdrop-filter]:bg-white/60"
+        >
+            <div
+                class="container mx-auto px-4 h-16 flex items-center justify-between"
+            >
+                <div class="flex items-center gap-2">
+                    <div
+                        class="h-8 w-8 rounded-lg bg-gradient-to-br from-primary-500 to-violet-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-primary-500/20 shrink-0"
+                    >
+                        N
+                    </div>
+                    <div class="flex flex-col">
+                        <h1
+                            class="text-xl font-bold tracking-tight text-gray-900 dark:text-white leading-none hidden sm:block"
+                        >
+                            NonText
+                        </h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Sliding Language Toggle -->
+                    <div
+                        class="relative flex bg-gray-200/50 dark:bg-gray-800 rounded-lg p-1 h-9 w-36 cursor-pointer select-none"
+                    >
+                        <!-- Active Slider Background -->
+                        <div
+                            id="lang-indicator"
+                            class="absolute top-1 left-1 bottom-1 w-[calc(50%-4px)] bg-white dark:bg-primary-600 rounded-lg shadow-[0_2px_4px_rgba(0,0,0,0.1)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+                        ></div>
+
+                        <button
+                            type="button"
+                            data-lang="en"
+                            class="language-btn relative z-10 w-1/2 flex items-center justify-center text-xs transition-colors duration-200 focus:outline-none"
+                        >
+                            English
+                        </button>
+                        <button
+                            type="button"
+                            data-lang="zh"
+                            class="language-btn relative z-10 w-1/2 flex items-center justify-center text-xs transition-colors duration-200 focus:outline-none"
+                        >
+                            中文
+                        </button>
+                    </div>
+
+                    <button
+                        id="themeToggle"
+                        class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 shrink-0"
+                        aria-label="Toggle theme"
+                    >
+                        <!-- Sun Icon -->
+                        <svg
+                            class="w-5 h-5 hidden dark:block"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                            />
+                        </svg>
+                        <!-- Moon Icon -->
+                        <svg
+                            class="w-5 h-5 block dark:hidden"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                            />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-8 lg:py-12">
+            <div class="text-center mb-10 max-w-2xl mx-auto">
+                <h2
+                    class="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400 mb-3"
+                    data-i18n="subtitle"
+                >
+                    Random Text Generator
+                </h2>
+                <p
+                    class="text-gray-600 dark:text-gray-400 text-sm md:text-base leading-relaxed"
+                    data-i18n="description"
+                >
+                    Generate placeholder text, test data, or random creative
+                    writing prompts with customizable parameters.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Controls Column -->
+                <div class="lg:col-span-4 xl:col-span-4 space-y-6">
+                    <div
+                        class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-gray-200/50 dark:shadow-black/50 ring-1 ring-gray-900/5 dark:ring-white/10 p-6"
+                    >
+                        <h3
+                            class="text-lg font-semibold text-gray-900 dark:text-white mb-5 flex items-center gap-2"
+                        >
+                            <svg
+                                class="w-5 h-5 text-primary-500"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                                />
+                            </svg>
+                            <span data-i18n="controls.title"
+                                >Configuration</span
+                            >
+                        </h3>
+
+                        <form id="textGeneratorForm" class="space-y-5">
+                            <input
+                                type="hidden"
+                                id="includeWords"
+                                name="includeWords"
+                            />
+                            <input
+                                type="hidden"
+                                id="excludeWords"
+                                name="excludeWords"
+                            />
+
+                            <!-- Text Length -->
+                            <div>
+                                <label
+                                    for="textLength"
+                                    class="block text-sm font-medium leading-6 text-gray-900 dark:text-gray-200 mb-1"
+                                    data-i18n="controls.length"
+                                    >Length</label
+                                >
+                                <div class="relative">
+                                    <input
+                                        type="number"
+                                        id="textLength"
+                                        name="length"
+                                        min="10"
+                                        max="10000"
+                                        value="100"
+                                        class="block w-full rounded-lg border-0 py-2.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-600 sm:text-sm sm:leading-6 dark:bg-gray-950 dark:text-gray-200 dark:ring-gray-800 dark:focus:ring-primary-500 transition-all"
+                                    />
+                                    <div
+                                        class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"
+                                    >
+                                        <span
+                                            class="text-gray-500 dark:text-gray-400 text-xs"
+                                            data-i18n="controls.lengthUnit"
+                                            >chars</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Language -->
+                            <div>
+                                <label
+                                    for="language"
+                                    class="block text-sm font-medium leading-6 text-gray-900 dark:text-gray-200 mb-1"
+                                    data-i18n="controls.language"
+                                    >Language</label
+                                >
+                                <select
+                                    id="language"
+                                    name="language"
+                                    class="block w-full rounded-lg border-0 py-2.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary-600 sm:text-sm sm:leading-6 dark:bg-gray-950 dark:text-white dark:ring-gray-800 dark:focus:ring-primary-500 transition-all cursor-pointer"
+                                >
+                                    <option
+                                        value="en"
+                                        data-i18n="controls.languages.en"
+                                    >
+                                        English
+                                    </option>
+                                    <option
+                                        value="zh"
+                                        data-i18n="controls.languages.zh"
+                                    >
+                                        Chinese
+                                    </option>
+                                </select>
+                            </div>
+
+                            <!-- Logic Level -->
+                            <div>
+                                <div
+                                    class="flex justify-between items-center mb-1"
+                                >
+                                    <label
+                                        class="block text-sm font-medium leading-6 text-gray-900 dark:text-gray-200"
+                                        data-i18n="controls.logicLevel"
+                                        >Coherence</label
+                                    >
+                                    <span
+                                        class="inline-flex items-center rounded-md bg-primary-50 dark:bg-primary-900/30 px-2 py-1 text-xs font-medium text-primary-700 dark:text-primary-400 ring-1 ring-inset ring-primary-700/10 dark:ring-primary-400/20"
+                                    >
+                                        <span id="logicLevelValue">0</span>/5
+                                    </span>
+                                </div>
+                                <input
+                                    type="range"
+                                    id="logicLevel"
+                                    name="logicLevel"
+                                    min="0"
+                                    max="5"
+                                    value="0"
+                                    class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary-600 hover:accent-primary-700 transition-all"
+                                />
+                                <p
+                                    class="mt-1 text-xs text-gray-500 dark:text-gray-400 text-right"
+                                    id="logicLevelDesc"
+                                    data-i18n="controls.logicLevels.0"
+                                >
+                                    Random
+                                </p>
+                            </div>
+
+                            <!-- Include Words -->
+                            <div>
+                                <label
+                                    for="includeWordInput"
+                                    class="block text-sm font-medium leading-6 text-gray-900 dark:text-gray-200 mb-1"
+                                    data-i18n="controls.includeWords"
+                                    >Include Words</label
+                                >
+                                <div class="flex rounded-lg shadow-sm">
+                                    <input
+                                        type="text"
+                                        id="includeWordInput"
+                                        class="block w-full rounded-l-lg border-0 py-2 px-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-600 sm:text-sm sm:leading-6 dark:bg-gray-950 dark:text-white dark:ring-gray-800 dark:focus:ring-primary-500 transition-all min-w-0"
+                                        placeholder="Type & Enter..."
+                                    />
+                                    <button
+                                        type="button"
+                                        id="addIncludeWord"
+                                        class="inline-flex items-center rounded-r-lg border border-l-0 border-gray-300 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 px-3 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-600 transition-colors"
+                                    >
+                                        <svg
+                                            class="h-5 w-5"
+                                            viewBox="0 0 20 20"
+                                            fill="currentColor"
+                                        >
+                                            <path
+                                                d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"
+                                            />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div
+                                    id="includeWordsList"
+                                    class="flex flex-wrap gap-2 mt-3 min-h-[1.5rem]"
+                                ></div>
+                            </div>
+
+                            <!-- Exclude Words -->
+                            <div>
+                                <label
+                                    for="excludeWordInput"
+                                    class="block text-sm font-medium leading-6 text-gray-900 dark:text-gray-200 mb-1"
+                                    data-i18n="controls.excludeWords"
+                                    >Exclude Words</label
+                                >
+                                <div class="flex rounded-lg shadow-sm">
+                                    <input
+                                        type="text"
+                                        id="excludeWordInput"
+                                        class="block w-full rounded-l-lg border-0 py-2 px-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-600 sm:text-sm sm:leading-6 dark:bg-gray-950 dark:text-white dark:ring-gray-800 dark:focus:ring-primary-500 transition-all min-w-0"
+                                        placeholder="Type & Enter..."
+                                    />
+                                    <button
+                                        type="button"
+                                        id="addExcludeWord"
+                                        class="inline-flex items-center rounded-r-lg border border-l-0 border-gray-300 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 px-3 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-600 transition-colors"
+                                    >
+                                        <svg
+                                            class="h-5 w-5"
+                                            viewBox="0 0 20 20"
+                                            fill="currentColor"
+                                        >
+                                            <path
+                                                d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"
+                                            />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div
+                                    id="excludeWordsList"
+                                    class="flex flex-wrap gap-2 mt-3 min-h-[1.5rem]"
+                                ></div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button
+                                    type="submit"
+                                    id="generateBtn"
+                                    class="w-full rounded-lg bg-primary-600 hover:bg-primary-500 dark:bg-primary-600 dark:hover:bg-primary-500 px-3.5 py-3 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 transition-all active:scale-[0.98] flex justify-center items-center gap-2 group"
+                                >
+                                    <span class="group-hover:animate-pulse"
+                                        >✨</span
+                                    >
+                                    <span data-i18n="controls.generate"
+                                        >Generate Text</span
+                                    >
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Output Column -->
+                <div class="lg:col-span-8 xl:col-span-8 h-full flex flex-col">
+                    <div
+                        class="bg-white dark:bg-gray-900 rounded-2xl shadow-xl shadow-gray-200/50 dark:shadow-black/50 ring-1 ring-gray-900/5 dark:ring-white/10 flex flex-col h-full min-h-[500px] overflow-hidden"
+                    >
+                        <!-- Toolbar -->
+                        <div
+                            class="border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/50"
+                        >
+                            <div class="flex items-center gap-2">
+                                <div class="flex gap-1.5">
+                                    <div
+                                        class="w-3 h-3 rounded-full bg-red-400/80"
+                                    ></div>
+                                    <div
+                                        class="w-3 h-3 rounded-full bg-amber-400/80"
+                                    ></div>
+                                    <div
+                                        class="w-3 h-3 rounded-full bg-green-400/80"
+                                    ></div>
+                                </div>
+                                <span
+                                    class="ml-3 text-xs font-mono text-gray-500"
+                                    >output.txt</span
+                                >
+                                <span
+                                    id="loadingIndicator"
+                                    class="hidden ml-2 flex items-center gap-1 text-xs text-primary-600 dark:text-primary-400 animate-pulse"
+                                >
+                                    <svg
+                                        class="animate-spin h-3 w-3"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <circle
+                                            class="opacity-25"
+                                            cx="12"
+                                            cy="12"
+                                            r="10"
+                                            stroke="currentColor"
+                                            stroke-width="4"
+                                        ></circle>
+                                        <path
+                                            class="opacity-75"
+                                            fill="currentColor"
+                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                        ></path>
+                                    </svg>
+                                    Processing...
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button
+                                    id="cancelBtn"
+                                    class="p-1.5 rounded-md text-gray-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors hidden"
+                                    title="Stop"
+                                >
+                                    <svg
+                                        class="w-4 h-4"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path
+                                            fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z"
+                                            clip-rule="evenodd"
+                                        />
+                                    </svg>
+                                </button>
+                                <button
+                                    id="clearBtn"
+                                    class="text-xs px-2 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-400 transition-colors"
+                                    data-i18n="output.clear"
+                                >
+                                    Clear
+                                </button>
+                                <button
+                                    id="copyBtn"
+                                    class="flex items-center gap-1.5 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:border-primary-400 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200 px-3 py-1.5 rounded text-xs font-medium shadow-sm transition-all active:scale-95 group"
+                                >
+                                    <svg
+                                        class="w-3.5 h-3.5 group-hover:text-primary-500 transition-colors"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"
+                                        />
+                                    </svg>
+                                    <span data-i18n="output.copy">Copy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Text Area -->
+                        <div
+                            class="flex-grow relative bg-white dark:bg-gray-900"
+                        >
+                            <textarea
+                                id="generatedText"
+                                class="w-full h-full p-4 md:p-6 resize-none outline-none bg-transparent font-mono text-sm md:text-base leading-relaxed text-gray-800 dark:text-gray-300 placeholder-gray-300 dark:placeholder-gray-700"
+                                placeholder="Generated text will appear here..."
+                            ></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer
+            class="mt-auto py-6 text-center text-sm text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950"
+        >
+            <p>
+                &copy; 2026 NonText.
+                <span data-i18n="footer.craftedWith">Crafted with</span>
+                <span data-i18n="footer.love" class="text-red-500">love</span>
+                <span data-i18n="footer.craftedWithSuffix"></span>.
+            </p>
+        </footer>
+
+        <script src="js/app.js"></script>
+    </body>
+</html>

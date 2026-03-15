@@ -1,0 +1,66 @@
+{
+  "en": {
+    "level1": [
+      "[article] [adjective] [noun] [verb] [adverb].",
+      "[pronoun] [verb] [adverb].",
+      "[interjection]! [pronoun] [verb] [preposition] [article] [noun].",
+      "[adverb], [pronoun] [verb] [article] [adjective] [noun]."
+    ],
+    "level2": [
+      "[article] [adjective] [noun] [verb] [preposition] [article] [adjective] [noun].",
+      "[pronoun] [verb] [adverb] [conjunction] [pronoun] [verb] [adverb].",
+      "[adverb], [pronoun] [verb] [article] [noun] [preposition] [article] [noun].",
+      "[interjection]! [pronoun] [verb] [pronoun] [verb] [article] [adjective] [noun]."
+    ],
+    "level3": [
+      "[article] [adjective] [noun] [verb] [adverb] [preposition] [article] [adjective] [noun], [conjunction] [pronoun] [verb] [adverb].",
+      "[pronoun] [verb] [article] [noun] [preposition] [article] [noun] [conjunction] [pronoun] [verb] [article] [adjective] [noun].",
+      "[adverb], [pronoun] [verb] [article] [adjective] [noun] [preposition] [article] [noun], [conjunction] [pronoun] [verb] [adverb].",
+      "[interjection]! [pronoun] [verb] [article] [noun] [conjunction] [pronoun] [verb] [article] [adjective] [noun] [adverb]."
+    ],
+    "level4": [
+      "[article] [adjective] [noun] [verb] [adverb] [preposition] [article] [adjective] [noun], [conjunction] [pronoun] [verb] [article] [noun] [preposition] [article] [adjective] [noun].",
+      "[pronoun] [verb] [article] [noun] [preposition] [article] [noun] [conjunction] [pronoun] [verb] [article] [adjective] [noun], [adverb] [pronoun] [verb] [adverb].",
+      "[adverb], [pronoun] [verb] [article] [adjective] [noun] [preposition] [article] [noun], [conjunction] [pronoun] [verb] [article] [noun] [preposition] [article] [adjective] [noun].",
+      "[interjection]! [pronoun] [verb] [article] [noun] [conjunction] [pronoun] [verb] [article] [adjective] [noun] [adverb], [pronoun] [verb] [article] [adjective] [noun]."
+    ],
+    "level5": [
+      "[article] [adjective] [noun] [verb] [adverb] [preposition] [article] [adjective] [noun], [conjunction] [pronoun] [verb] [article] [noun] [preposition] [article] [adjective] [noun], [adverb] [pronoun] [verb] [article] [adjective] [noun].",
+      "[pronoun] [verb] [article] [noun] [preposition] [article] [noun] [conjunction] [pronoun] [verb] [article] [adjective] [noun], [adverb] [pronoun] [verb] [adverb] [preposition] [article] [adjective] [noun].",
+      "[adverb], [pronoun] [verb] [article] [adjective] [noun] [preposition] [article] [noun], [conjunction] [pronoun] [verb] [article] [noun] [preposition] [article] [adjective] [noun], [conjunction] [pronoun] [verb] [adverb].",
+      "[interjection]! [pronoun] [verb] [article] [noun] [conjunction] [pronoun] [verb] [article] [adjective] [noun] [adverb], [pronoun] [verb] [article] [adjective] [noun] [preposition] [article] [noun]."
+    ]
+  },
+  "zh": {
+    "level1": [
+      "[noun][verb]。",
+      "[pronoun][verb][noun]。",
+      "[interjection]！[pronoun][verb]。",
+      "[adverb]，[pronoun][verb][noun]。"
+    ],
+    "level2": [
+      "[adjective][noun][verb][noun]。",
+      "[pronoun][adverb][verb][noun]。",
+      "[noun][verb][preposition][noun]。",
+      "[interjection]！[pronoun][verb][adjective][noun]。"
+    ],
+    "level3": [
+      "[adjective][noun][verb][noun]，[conjunction][pronoun][adverb][verb]。",
+      "[pronoun][verb][noun][preposition][noun]，[conjunction][verb][adjective][noun]。",
+      "[adverb]，[pronoun][verb][adjective][noun]，[conjunction][verb][noun]。",
+      "[interjection]！[pronoun][verb][noun][conjunction][verb][adjective][noun]。"
+    ],
+    "level4": [
+      "[adjective][noun][verb][noun]，[conjunction][pronoun][verb][noun][preposition][adjective][noun]。",
+      "[pronoun][verb][noun][preposition][noun]，[conjunction][verb][adjective][noun]，[adverb][verb]。",
+      "[adverb]，[pronoun][verb][adjective][noun]，[conjunction][verb][noun][preposition][adjective][noun]。",
+      "[interjection]！[pronoun][verb][noun][conjunction][verb][adjective][noun]，[pronoun][verb][adjective][noun]。"
+    ],
+    "level5": [
+      "[adjective][noun][verb][noun]，[conjunction][pronoun][verb][noun][preposition][adjective][noun]，[adverb][verb][adjective][noun]。",
+      "[pronoun][verb][noun][preposition][noun]，[conjunction][verb][adjective][noun]，[adverb][pronoun][verb][preposition][adjective][noun]。",
+      "[adverb]，[pronoun][verb][adjective][noun]，[conjunction][verb][noun][preposition][adjective][noun]，[conjunction][pronoun][adverb][verb]。",
+      "[interjection]！[pronoun][verb][noun][conjunction][verb][adjective][noun]，[pronoun][verb][adjective][noun][preposition][noun]。"
+    ]
+  }
+}

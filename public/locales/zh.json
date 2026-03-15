@@ -1,0 +1,55 @@
+{
+  "success": "成功",
+  "invalidParameters": "参数错误",
+  "subtitle": "随机文本生成器",
+  "description": "生成占位符文本、测试数据或带有自定义参数的随机创意写作提示。",
+  "controls": {
+    "title": "文本生成控制",
+    "length": "文本长度",
+    "language": "语言",
+    "languages": {
+      "en": "英文",
+      "zh": "中文"
+    },
+    "lengthUnit": "字",
+    "logicLevel": "逻辑级别",
+    "logicLevels": {
+      "0": "完全随机",
+      "1": "基础结构",
+      "2": "简单句子",
+      "3": "连贯段落",
+      "4": "主题内容",
+      "5": "高级结构"
+    },
+    "includeWords": "包含词汇",
+    "excludeWords": "排除词汇",
+    "generate": "生成文本",
+    "uiLanguage": "界面语言"
+  },
+  "output": {
+    "title": "生成的文本",
+    "copy": "复制",
+    "clear": "清空",
+    "placeholder": "生成的文本将显示在这里..."
+  },
+  "footer": {
+    "apiDocs": "API文档",
+    "craftedWith": "为",
+    "love": "爱",
+    "craftedWithSuffix": "发电"
+  },
+  "errors": {
+    "invalidLength": "无效的文本长度。请输入1到10000之间的值。",
+    "invalidLogicLevel": "无效的逻辑级别。请选择0到5之间的值。",
+    "unsupportedLanguage": "不支持的语言。目前仅支持英文和中文。",
+    "serverError": "生成文本时发生错误。请重试。"
+  },
+  "loading": {
+    "generating": "生成中...",
+    "cancel": "取消"
+  },
+  "warnings": {
+    "narrowScreen": "您的屏幕太窄，无法获得最佳体验。某些功能可能无法正确显示。"
+  },
+  "copy.success": "复制成功"
+}

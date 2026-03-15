@@ -1,0 +1,55 @@
+{
+  "success": "Success",
+  "invalidParameters": "Invalid Parameters",
+  "subtitle": "Random Text Generator",
+  "description": "Generate placeholder text, test data, or random creative writing prompts with customizable parameters.",
+  "controls": {
+    "title": "Text Generation Controls",
+    "length": "Text Length",
+    "language": "Language",
+    "languages": {
+      "en": "English",
+      "zh": "Chinese"
+    },
+    "lengthUnit": "chars",
+    "logicLevel": "Logic Level",
+    "logicLevels": {
+      "0": "Random",
+      "1": "Basic Structure",
+      "2": "Simple Sentences",
+      "3": "Coherent Paragraphs",
+      "4": "Thematic Content",
+      "5": "Advanced Structure"
+    },
+    "includeWords": "Include Words",
+    "excludeWords": "Exclude Words",
+    "generate": "Generate Text",
+    "uiLanguage": "UI Language"
+  },
+  "output": {
+    "title": "Generated Text",
+    "copy": "Copy",
+    "clear": "Clear",
+    "placeholder": "Generated text will appear here..."
+  },
+  "footer": {
+    "apiDocs": "API Documentation",
+    "craftedWith": "Crafted with",
+    "love": "love",
+    "craftedWithSuffix": ""
+  },
+  "errors": {
+    "invalidLength": "Invalid text length. Please enter a value between 1 and 10000.",
+    "invalidLogicLevel": "Invalid logic level. Please select a value between 0 and 5.",
+    "unsupportedLanguage": "Unsupported language. Currently only English and Chinese are supported.",
+    "serverError": "An error occurred while generating text. Please try again."
+  },
+  "loading": {
+    "generating": "Generating...",
+    "cancel": "Cancel"
+  },
+  "warnings": {
+    "narrowScreen": "Your screen is too narrow for optimal experience. Some features may not display correctly."
+  },
+  "copy.success": "Copy successful"
+}
